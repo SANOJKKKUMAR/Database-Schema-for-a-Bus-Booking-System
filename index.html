@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Booking System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .ticket {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e6ffe6;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bus Booking System</h1>
+  <div class="container">
+    <h2>Buy Ticket</h2>
+    <label for="name">Your Name:</label>
+    <input type="text" id="name">
+
+    <label for="bus">Bus Number:</label>
+    <select id="bus">
+      <option value="101">Bus 101</option>
+      <option value="102">Bus 102</option>
+      <option value="103">Bus 103</option>
+    </select>
+
+    <label for="seat">Seat Number:</label>
+    <input type="number" id="seat" placeholder="Enter seat number">
+
+    <button onclick="buyTicket()">Buy Ticket</button>
+
+    <hr>
+
+    <h2>Check Your Ticket</h2>
+    <label for="searchName">Enter Name:</label>
+    <input type="text" id="searchName">
+    <button onclick="checkTicket()">Check Ticket</button>
+
+    <div id="ticketResult"></div>
+  </div>
+
+  <script>
+    function buyTicket() {
+      const name = document.getElementById("name").value.trim();
+      const bus = document.getElementById("bus").value;
+      const seat = document.getElementById("seat").value;
+
+      if (!name || !seat) {
+        alert("Please fill all details!");
+        return;
+      }
+
+      // Save ticket in localStorage
+      let tickets = JSON.parse(localStorage.getItem("tickets")) || [];
+      tickets.push({ name, bus, seat });
+      localStorage.setItem("tickets", JSON.stringify(tickets));
+
+      alert("🎟️ Ticket booked successfully!");
+      document.getElementById("name").value = "";
+      document.getElementById("seat").value = "";
+    }
+
+    function checkTicket() {
+      const searchName = document.getElementById("searchName").value.trim();
+      const tickets = JSON.parse(localStorage.getItem("tickets")) || [];
+      const ticket = tickets.find(t => t.name.toLowerCase() === searchName.toLowerCase());
+
+      const resultDiv = document.getElementById("ticketResult");
+      if (ticket) {
+        resultDiv.innerHTML = `
+          <div class="ticket">
+            <h3>Ticket Found ✅</h3>
+            <p><strong>Name:</strong> ${ticket.name}</p>
+            <p><strong>Bus Number:</strong> ${ticket.bus}</p>
+            <p><strong>Seat Number:</strong> ${ticket.seat}</p>
+          </div>
+        `;
+      } else {
+        resultDiv.innerHTML = `<p style="color:red;">❌ No ticket found for this name.</p>`;
+      }
+    }
+  </script>
+
+</body>
+</html>
